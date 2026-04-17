@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>수익률 통합 대시보드 V2.1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>📊 수익률 통합 대시보드</h1>
+            <p>개별 수정/삭제 버튼을 통해 기록을 관리하세요.</p>
+        </div>
+        <div class="nickname-settings">
+            <div class="name-card">
+                <div class="name-value" id="nameA">조핏</div>
+                <button class="btn-name-edit" onclick="changeNickname('A')">변경</button>
+            </div>
+            <div class="name-card">
+                <div class="name-value" id="nameB">봉핏</div>
+                <button class="btn-name-edit" onclick="changeNickname('B')">변경</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card" id="cardA">
+            <span class="stat-label">해당시점 <span class="lbl-name-a">조핏</span> 수익률</span>
+            <div class="stat-value val-a" id="snapA">-</div>
+        </div>
+        <div class="stat-card" id="cardB">
+            <span class="stat-label">해당시점 <span class="lbl-name-b">봉핏</span> 수익률</span>
+            <div class="stat-value val-b" id="snapB">-</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">선택 시점 배율 (A/B)</span>
+            <div class="stat-value" id="snapRatio">-</div>
+        </div>
+    </div>
+
+    <div class="input-card">
+        <div class="user-toggle">
+            <button class="toggle-btn active A" id="btnSetA" onclick="setUser('A')">조핏 입력 모드</button>
+            <button class="toggle-btn B" id="btnSetB" onclick="setUser('B')">봉핏 입력 모드</button>
+        </div>
+        <div class="input-row">
+            <div class="input-item"><label>날짜</label><input type="date" id="inDate"></div>
+            <div class="input-item"><label>시간</label><input type="time" id="inTime"></div>
+            <div class="input-item"><label>수익률 (%)</label><input type="number" id="inRate" step="0.01" placeholder="0.00"></div>
+            <button class="btn-save" onclick="addData()">기록 저장</button>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <table id="recordTable">
+            <thead>
+                <tr>
+                    <th>날짜</th>
+                    <th>시간</th>
+                    <th class="lbl-name-a">조핏</th>
+                    <th class="lbl-name-b">봉핏</th>
+                    <th>배율</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
