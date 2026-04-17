@@ -42,7 +42,7 @@ const init = () => {
 async function sendTelegramPush(sender, rate, date, time, isEdit = false) {
     const receiverId = CHAT_IDS[sender === 'A' ? 'B' : 'A'];
     const title = isEdit ? "수익률 수정 알림" : "수익률 입력 알림";
-    const message = `🔔 [${title}]\n\n${nicknames[sender]}님이 ${isEdit ? '수정' : '입력'}했습니다!\n📈 수익률: ${rate.toFixed(2)}%\n⏰ 시점: ${date} ${time}\n\n👉 <a href="https://chopitv1.netlify.app/">확인하러가기</a>`;
+    const message = `🔔 [${title}]\n\n${nicknames[sender]}님이 ${isEdit ? '수정' : '입력'}했습니다!\n📈 수익률: ${rate.toFixed(2)}%\n⏰ 시점: ${date} ${time}\n\n👉 <a href="https://titanpartners.poisonapple1203.workers.dev/">확인하러가기</a>`;
     try { 
         await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
             method: 'POST', 
